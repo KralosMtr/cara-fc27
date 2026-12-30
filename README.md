@@ -1,10 +1,16 @@
+<p align="center"><img src="icono-192.png" width="120" alt="Cara a FC 27"></p>
+
 # Cara a FC 27
 
-Web para el móvil: escanea una cara y dice qué poner en el editor de FC 27 (Clubes y Modo Carrera).
+Escanea una cara con el móvil y te dice qué poner en el editor de FC 27, en Clubes y en Modo Carrera.
 
-- **Probar en el PC:** `python -m http.server 4380 --bind 127.0.0.1` en esta carpeta y abrir http://localhost:4380
-- **En el móvil** la cámara solo funciona con https, así que hay que publicarla (vale cualquier alojamiento estático).
-- **Pruebas:** `node pruebas/pruebas.mjs`. `pruebas/calibrar.html` rehace la cara media.
+## 👉 [Abrir la web: kralosmtr.github.io/cara-fc27](https://kralosmtr.github.io/cara-fc27/)
+
+Funciona en el móvil y en el ordenador, sin instalar nada. Las fotos no salen de tu dispositivo.
+
+1. **Escanea** la cara con la cámara, o usa fotos.
+2. **Copia** los rasgos en el juego: piel, cabeza, cara, pelo y las 40 barras de Creación.
+3. **Compara** apuntando a tu Pro en la tele, y corrige lo que te marque.
 
 ## Cómo funciona
 - `js/cara.js`: detecta 468 puntos (MediaPipe, dentro del móvil), endereza la cara y toma las medidas.
@@ -23,3 +29,7 @@ Web para el móvil: escanea una cara y dice qué poner en el editor de FC 27 (Cl
 - El motor de Google intenta enviar estadísticas de uso; la política de seguridad de `index.html` lo bloquea.
 
 `vendor/` contiene MediaPipe Tasks Vision (Apache 2.0, ver `vendor/LICENSE`).
+
+## Para desarrollar
+- Servidor de pruebas en el PC: `python -m http.server 4380 --bind 127.0.0.1` en esta carpeta.
+- Cada cambio en `main` vuelve a publicar la web.
